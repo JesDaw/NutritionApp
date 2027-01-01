@@ -1,9 +1,8 @@
+import type { WorkspaceEnvelope } from '../../../core/workspace-envelope';
 import { classifySnapshot, type SnapshotIdentity } from '../../../core/workspace-revisions';
 
-export interface WorkspaceSnapshot extends SnapshotIdentity {
-  format: 'personal-nutrition-manager';
+export interface WorkspaceSnapshot extends SnapshotIdentity, Pick<WorkspaceEnvelope, 'format' | 'exportedAt'> {
   schemaVersion: number;
-  exportedAt: string;
 }
 
 export interface WorkspaceStore {

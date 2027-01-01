@@ -1,3 +1,5 @@
+export const WORKSPACE_ANCESTRY_LIMIT = 256;
+
 export interface WorkspaceRevision {
   workspaceId: string;
   revisionId: string;
@@ -52,6 +54,6 @@ export function advanceRevision(
     workspaceId: current.workspaceId,
     revisionId,
     parentRevisionId: current.revisionId,
-    ancestry: [current.revisionId, ...current.ancestry.slice(0, 255)],
+    ancestry: [current.revisionId, ...current.ancestry.slice(0, WORKSPACE_ANCESTRY_LIMIT - 1)],
   };
 }
