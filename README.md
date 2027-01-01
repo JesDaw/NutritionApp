@@ -2,9 +2,8 @@
 
 Local-first Mac and iPhone PWA. The current build is a Phase 0 platform
 probe using synthetic data. The authoritative design and development plan
-are in the sibling AINotes source folder. See the [implementation status](docs/IMPLEMENTATION_STATUS.md)
-for the current scope and the [verification record](docs/VERIFICATION.md)
-for observed results.
+are in the sibling AINotes source folder. Development status, verification and decisions are kept separately in
+`AINotes/docs`.
 
 ## Local development
 
@@ -37,8 +36,7 @@ and deploy** with deployment enabled. Builds publish only `dist/`. Preserve the
 same HTTPS origin and path for the two device-test releases. During the
 feasibility milestone, increment the build label between deployments.
 
-Follow the [physical-device checklist](docs/DEVICE_CHECKLIST.md) after the first
-build is published. JSON export/import in this build is a synthetic round-trip
+Follow `AINotes/docs/DEVICE_CHECKLIST.md` after the first build is published. JSON export/import in this build is a synthetic round-trip
 probe, with no personal nutrition records or production backup format. Desktop
 folder checks use a dedicated test folder. iPhone transfer uses the system share
 sheet or download, followed by explicit file selection to import.
