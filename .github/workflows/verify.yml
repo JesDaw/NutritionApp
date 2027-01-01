@@ -1,0 +1,59 @@
+name: Verify and deploy
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: Publish the verified build to the configured GitHub Pages site
+        type: boolean
+        default: false
+      probe_build:
+        description: Phase 0 build label for device update tests
+        type: string
+        default: '1'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: rustup show
+      - run: cargo install wasm-pack --version 0.15.2 --locked
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium webkit
+      - uses: actions/configure-pages@v6
+        if: github.event_name == 'workflow_dispatch' && inputs.deploy
+        id: pages
+      - run: npm run verify
+        env:
+          NUTRITION_BASE: ${{ steps.pages.outputs.base_path && format('{0}/', steps.pages.outputs.base_path) || '/' }}
+          VITE_PROBE_BUILD: ${{ inputs.probe_build }}
+      - run: npm run test:e2e
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name == 'workflow_dispatch' && inputs.deploy
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy
+    needs: verify
+    runs-on: ubuntu-latest
+    concurrency: github-pages
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

@@ -1,0 +1,13 @@
+node_modules/
+dist/
+target/
+public/wasm/
+playwright-report/
+test-results/
+.DS_Store
+.env*
+*.workspace.json
+nutrition-*.json
+backups/
+exports/
+dist-browser-*/
